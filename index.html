@@ -458,60 +458,252 @@
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            gap: 24px;
         }
         .portfolio-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            transition: all 0.3s var(--ease);
+            transition: all 0.35s var(--ease);
+            display: flex;
+            flex-direction: column;
         }
         .portfolio-card:hover {
             border-color: var(--purple);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(168,85,247,0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(168,85,247,0.2);
         }
-        .portfolio-img {
-            height: 220px;
-            background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(236,72,153,0.06));
+
+        /* visual areas */
+        .portfolio-visual {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.8rem;
+        }
+
+        /* --- Case 01: code layers visual --- */
+        .visual-code {
+            background: linear-gradient(135deg, #0d0520 0%, #130a2e 100%);
+            flex-direction: column;
+            gap: 0;
+        }
+        .code-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 0 32px;
+            width: 100%;
+            transition: transform 0.4s var(--ease);
+        }
+        .portfolio-card:hover .code-layers { transform: translateY(-6px); }
+        .code-line {
+            height: 11px;
+            border-radius: 6px;
+            opacity: 0.7;
+        }
+        .code-line.indent { margin-left: 20px; }
+        .code-line.indent2 { margin-left: 40px; }
+        .code-line.c1 { width: 55%; background: linear-gradient(90deg, #a855f7, #7c3aed); box-shadow: 0 0 12px rgba(168,85,247,0.5); }
+        .code-line.c2 { width: 75%; background: rgba(168,85,247,0.25); }
+        .code-line.c3 { width: 45%; background: rgba(236,72,153,0.4); box-shadow: 0 0 8px rgba(236,72,153,0.3); }
+        .code-line.c4 { width: 65%; background: rgba(168,85,247,0.2); }
+        .code-line.c5 { width: 35%; background: rgba(99,102,241,0.35); }
+        .code-line.c6 { width: 80%; background: rgba(168,85,247,0.15); }
+        .code-line.c7 { width: 50%; background: rgba(236,72,153,0.25); }
+        .code-tag {
+            position: absolute;
+            top: 18px; left: 18px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: rgba(168,85,247,0.8);
+            background: rgba(168,85,247,0.08);
+            border: 1px solid rgba(168,85,247,0.25);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .visual-glow {
+            position: absolute;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle, rgba(168,85,247,0.2), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* --- Case 02: smartphone mockup --- */
+        .visual-phone {
+            background: linear-gradient(135deg, #0a0518 0%, #120824 100%);
+        }
+        .phone-mockup {
+            width: 130px;
+            height: 200px;
+            background: #0f0f1a;
+            border-radius: 20px;
+            border: 2px solid rgba(168,85,247,0.4);
+            box-shadow: 0 0 24px rgba(168,85,247,0.25), inset 0 0 12px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease);
             position: relative;
+        }
+        .portfolio-card:hover .phone-mockup { transform: scale(1.05); }
+        .phone-notch {
+            width: 40px; height: 6px;
+            background: rgba(168,85,247,0.3);
+            border-radius: 3px;
+            margin: 8px auto 6px;
+            flex-shrink: 0;
+        }
+        .phone-screen {
+            flex: 1;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
             overflow: hidden;
         }
-        .portfolio-img::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, transparent 60%, rgba(5,5,13,0.8));
+        .phone-greeting {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            font-weight: 700;
+            color: rgba(240,232,255,0.9);
+            text-align: center;
+            margin-bottom: 2px;
         }
-        .portfolio-body { padding: 22px; }
+        .phone-btn {
+            border-radius: 8px;
+            padding: 7px 6px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .phone-btn-label {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .phone-btn-sub {
+            font-family: var(--font-body);
+            font-size: 0.42rem;
+            opacity: 0.75;
+            line-height: 1.4;
+        }
+        .phone-btn.club {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+        }
+        .phone-btn.cafe {
+            background: linear-gradient(135deg, #78350f, #92400e);
+        }
+
+        /* body */
+        .portfolio-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .portfolio-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--purple);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .portfolio-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+        .portfolio-desc {
+            color: var(--text-2);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
         .portfolio-tags {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
+            margin-bottom: 16px;
         }
         .ptag {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             padding: 3px 10px;
             background: var(--purple-dim);
             border: 1px solid var(--border);
             border-radius: 100px;
             color: #c084fc;
         }
-        .portfolio-title {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            letter-spacing: -0.02em;
+
+        /* promo banner */
+        .promo-banner {
+            background: rgba(168,85,247,0.07);
+            border: 1px solid rgba(168,85,247,0.3);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            font-size: 0.83rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin-bottom: 16px;
         }
-        .portfolio-desc { color: var(--text-2); font-size: 0.87rem; }
+        .promo-banner strong { color: #c084fc; }
+
+        /* portfolio buttons */
+        .btn-portfolio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s var(--ease);
+            align-self: flex-start;
+            margin-top: auto;
+        }
+        .btn-portfolio-primary {
+            background: var(--grad);
+            color: white;
+            box-shadow: var(--neon-glow-sm);
+        }
+        .btn-portfolio-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neon-glow);
+        }
+        .btn-portfolio-demo {
+            background: transparent;
+            color: var(--purple);
+            border: 1px solid var(--purple);
+            animation: pulse-border 2.5s ease-in-out infinite;
+        }
+        .btn-portfolio-demo:hover {
+            background: var(--purple-dim);
+            transform: translateY(-2px);
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(168,85,247,0); }
+            50% { box-shadow: 0 0 0 5px rgba(168,85,247,0.15), 0 0 16px rgba(168,85,247,0.2); }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .portfolio-visual { height: 200px; }
+        }
 
         /* ─── PROCESS ─── */
         .process-grid {
@@ -569,23 +761,30 @@
         }
         .about-visual {
             aspect-ratio: 1;
-            background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(236,72,153,0.06));
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
             position: relative;
             overflow: hidden;
         }
-        .about-visual::before {
+        .about-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.5s var(--ease);
+        }
+        .about-visual:hover img { transform: scale(1.04); }
+        .about-visual::after {
             content: '';
             position: absolute;
-            width: 200px; height: 200px;
-            background: radial-gradient(circle, rgba(168,85,247,0.3), transparent 70%);
-            border-radius: 50%;
-            filter: blur(40px);
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(5,5,13,0.45) 100%
+            );
+            pointer-events: none;
         }
         .about-text .section-label { text-align: left; }
         .about-text h3 {
@@ -597,18 +796,233 @@
             margin-bottom: 18px;
         }
         .about-text p { color: var(--text-2); margin-bottom: 16px; line-height: 1.8; font-size: 0.97rem; }
-        .stats-row { display: flex; gap: 36px; margin-top: 32px; }
-        .stat-num {
-            font-family: var(--font-display);
-            font-size: 2.4rem;
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            background: var(--grad-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .about-promo {
+            margin-top: 28px;
+            background: rgba(168,85,247,0.07);
+            border: 1px solid rgba(168,85,247,0.3);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-bottom: 22px;
         }
-        .stat-lbl { color: var(--text-2); font-size: 0.85rem; margin-top: 2px; }
+        .about-promo strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 800;
+            font-style: italic;
+            color: #c084fc;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        .about-promo p {
+            color: var(--text-2);
+            font-size: 0.87rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ─── QUIZ MODAL ─── */
+        .quiz-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .quiz-overlay.open { opacity: 1; visibility: visible; }
+        .quiz-modal {
+            background: var(--bg-2);
+            border: 1px solid var(--border-bright);
+            border-radius: var(--radius-xl);
+            padding: 40px 36px;
+            max-width: 520px;
+            width: 100%;
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.35s var(--ease);
+            box-shadow: var(--neon-glow), 0 32px 64px rgba(0,0,0,0.5);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .quiz-overlay.open .quiz-modal { transform: translateY(0) scale(1); }
+
+        .quiz-close-btn {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: var(--text-2);
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        .quiz-close-btn:hover { border-color: var(--purple); color: var(--text); }
+
+        .quiz-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .quiz-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.87rem;
+            color: var(--text-2);
+        }
+        .quiz-contact-icon {
+            width: 32px; height: 32px;
+            background: var(--purple-dim);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .quiz-contact-label { font-size: 0.75rem; color: var(--text-3); }
+        .quiz-contact-val { font-weight: 600; color: var(--text); }
+
+        .quiz-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .quiz-step { display: none; }
+        .quiz-step.active { display: block; }
+
+        .quiz-step-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--purple);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .quiz-step-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+            font-size: 0.92rem;
+            color: var(--text);
+            text-align: left;
+        }
+        .quiz-option:hover, .quiz-option.selected {
+            border-color: var(--purple);
+            background: var(--purple-dim);
+            color: var(--text);
+        }
+        .quiz-option.selected { box-shadow: 0 0 0 1px rgba(168,85,247,0.4); }
+        .quiz-option-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+        .quiz-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        .quiz-progress-bar {
+            height: 3px;
+            flex: 1;
+            background: var(--border);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+        .quiz-progress-bar.done { background: var(--purple); }
+        .quiz-progress-bar.active { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+
+        .quiz-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .quiz-btn-back {
+            padding: 11px 20px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-2);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-btn-back:hover { border-color: var(--purple); color: var(--text); }
+        .quiz-btn-next {
+            padding: 11px 24px;
+            background: var(--grad);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--neon-glow-sm);
+        }
+        .quiz-btn-next:hover { transform: translateY(-1px); box-shadow: var(--neon-glow); }
+
+        .quiz-input {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 10px;
+        }
+        .quiz-input:focus { border-color: var(--purple); }
+        .quiz-input::placeholder { color: var(--text-3); }
+
+        .quiz-success {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .quiz-success-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+        .quiz-success-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .quiz-success-text { color: var(--text-2); font-size: 0.93rem; line-height: 1.7; }
 
         /* ─── TESTIMONIALS ─── */
         .testi-grid {
@@ -933,50 +1347,79 @@
                 <p class="section-sub">Несколько примеров того, что я создаю для своих клиентов</p>
             </div>
             <div class="portfolio-grid">
+
+                <!-- Кейс 01 -->
                 <div class="portfolio-card fade-in">
-                    <div class="portfolio-img">🛒</div>
-                    <div class="portfolio-body">
-                        <div class="portfolio-tags">
-                            <span class="ptag">E-commerce</span>
-                            <span class="ptag">Next.js</span>
+                    <div class="portfolio-visual visual-code">
+                        <div class="visual-glow"></div>
+                        <span class="code-tag">&lt;/&gt; code</span>
+                        <div class="code-layers">
+                            <div class="code-line c1"></div>
+                            <div class="code-line c2 indent"></div>
+                            <div class="code-line c3 indent2"></div>
+                            <div class="code-line c4 indent"></div>
+                            <div class="code-line c5"></div>
+                            <div class="code-line c6 indent"></div>
+                            <div class="code-line c7 indent2"></div>
+                            <div class="code-line c2 indent"></div>
+                            <div class="code-line c1" style="width:40%"></div>
                         </div>
-                        <h3 class="portfolio-title">Интернет-магазин электроники</h3>
-                        <p class="portfolio-desc">Полноценный онлайн-магазин с каталогом 5000+ товаров, интеграциями оплаты и доставки.</p>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 01 · Лендинг</p>
+                        <h3 class="portfolio-title">Мой сайт-портфолио «Zhanelle AI Studio»</h3>
+                        <p class="portfolio-desc">Этот сайт, который ты сейчас смотришь, я полностью спроектировала и собрала с нуля сама: от структуры и дизайна до чистого кода, адаптива и анимаций. Оцени качество работы вживую — точно так же аккуратно и с душой я сделаю и твой проект!</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">HTML</span>
+                            <span class="ptag">CSS</span>
+                            <span class="ptag">JavaScript</span>
+                            <span class="ptag">Адаптив</span>
+                            <span class="ptag">Анимации</span>
+                        </div>
+                        <div class="promo-banner">
+                            🎁 <strong>Беру первые проекты:</strong> первым 3 клиентам сделаю скидку 30% в обмен на честный отзыв о моей работе.
+                        </div>
+                        <a href="#contact" class="btn-portfolio btn-portfolio-primary contact-trigger">
+                            Хочу такой проект
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
                     </div>
                 </div>
+
+                <!-- Кейс 02 -->
                 <div class="portfolio-card fade-in">
-                    <div class="portfolio-img">💬</div>
-                    <div class="portfolio-body">
-                        <div class="portfolio-tags">
-                            <span class="ptag">AI Agent</span>
-                            <span class="ptag">GPT-4</span>
+                    <div class="portfolio-visual visual-phone">
+                        <div class="phone-mockup">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <p class="phone-greeting">Привет, Гость! 👋</p>
+                                <div class="phone-btn club">
+                                    <span class="phone-btn-label">КЛУБ</span>
+                                    <span class="phone-btn-sub">Пт–Сб · 23:00–02:00<br>Афиша, бронирование...</span>
+                                </div>
+                                <div class="phone-btn cafe">
+                                    <span class="phone-btn-label">КАФЕ</span>
+                                    <span class="phone-btn-sub">Ежедневно · 11:00–22:00</span>
+                                </div>
+                            </div>
                         </div>
-                        <h3 class="portfolio-title">AI-ассистент для юридической фирмы</h3>
-                        <p class="portfolio-desc">Чат-бот, который отвечает на вопросы клиентов 24/7 и квалифицирует заявки автоматически.</p>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 02 · Telegram Mini App</p>
+                        <h3 class="portfolio-title">Web App для развлекательного комплекса «Арбат»</h3>
+                        <p class="portfolio-desc">Разработала стильное и быстрое приложение прямо внутри Telegram для автоматизации работы клуба и кафе. Реализовала удобную навигацию, просмотр афиши, бронирование столов и карты лояльности, повышающие конверсию в посещение заведения.</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Telegram WebApp</span>
+                            <span class="ptag">UI/UX Design</span>
+                            <span class="ptag">Frontend</span>
+                            <span class="ptag">Интерактив</span>
+                        </div>
+                        <button class="btn-portfolio btn-portfolio-demo">
+                            Запустить Demo 🚀
+                        </button>
                     </div>
                 </div>
-                <div class="portfolio-card fade-in">
-                    <div class="portfolio-img">📊</div>
-                    <div class="portfolio-body">
-                        <div class="portfolio-tags">
-                            <span class="ptag">SaaS</span>
-                            <span class="ptag">React</span>
-                        </div>
-                        <h3 class="portfolio-title">Платформа аналитики продаж</h3>
-                        <p class="portfolio-desc">Дашборд для отдела продаж с AI-прогнозами и интеграцией с CRM-системами.</p>
-                    </div>
-                </div>
-                <div class="portfolio-card fade-in">
-                    <div class="portfolio-img">⚡</div>
-                    <div class="portfolio-body">
-                        <div class="portfolio-tags">
-                            <span class="ptag">Автоматизация</span>
-                            <span class="ptag">n8n</span>
-                        </div>
-                        <h3 class="portfolio-title">Система автоматизации документооборота</h3>
-                        <p class="portfolio-desc">Workflow, который обрабатывает 500+ документов в день без участия человека.</p>
-                    </div>
-                </div>
+
             </div>
         </div>
     </section>
@@ -1018,26 +1461,22 @@
     <section class="section" id="about">
         <div class="container">
             <div class="about-grid">
-                <div class="about-visual fade-in">👩‍💻</div>
+                <div class="about-visual fade-in">
+                    <img src="photo.jpg" alt="Zhanelle — разработчик и AI-специалист">
+                </div>
                 <div class="about-text fade-in">
                     <span class="section-label">Обо мне</span>
                     <h3>Привет, я Zhanelle!</h3>
-                    <p>Цифровой специалист на стыке дизайна, разработки и AI. Помогаю бизнесу решать задачи с помощью современных технологий — от красивых лендингов до сложных AI-систем.</p>
-                    <p>Моё преимущество — я работаю как единый технический партнёр. Вам не нужно координировать дизайнера, разработчика и AI-специалиста отдельно. Один контакт, полная ответственность за результат.</p>
-                    <div class="stats-row">
-                        <div>
-                            <div class="stat-num">50+</div>
-                            <div class="stat-lbl">Проектов</div>
-                        </div>
-                        <div>
-                            <div class="stat-num">3+</div>
-                            <div class="stat-lbl">Года опыта</div>
-                        </div>
-                        <div>
-                            <div class="stat-num">24ч</div>
-                            <div class="stat-lbl">Время ответа</div>
-                        </div>
+                    <p>Разрабатываю современные сайты, веб-сервисы и внедряю AI-технологии для автоматизации бизнеса. Создаю продукт под ключ: от дизайна до сложной технической разработки.</p>
+                    <p>Моё преимущество — я работаю как единый технический партнёр. Тебе не нужно координировать дизайнера, разработчика и AI-специалиста отдельно. Один контакт, полная ответственность за результат.</p>
+                    <div class="about-promo">
+                        <strong>🎁 Беру первые проекты</strong>
+                        <p>Первым 3 клиентам — скидка 30% в обмен на честный отзыв о работе.</p>
                     </div>
+                    <a href="#" class="btn btn-primary quiz-open">
+                        Хочу такой проект
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1149,6 +1588,117 @@
         </div>
     </footer>
 
+    <!-- Quiz Modal -->
+    <div class="quiz-overlay" id="quizModal">
+        <div class="quiz-modal">
+            <button class="quiz-close-btn" id="quizClose">✕</button>
+
+            <p class="section-label" style="text-align:left;margin-bottom:4px;">Заявка</p>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:900;font-style:italic;letter-spacing:-0.02em;margin-bottom:6px;">Расскажи о задаче — обсудим бесплатно</h2>
+            <p style="color:var(--text-2);font-size:0.85rem;margin-bottom:20px;">Пройди короткий квиз из 4 шагов — я пойму твою задачу и подготовлю предложение.</p>
+
+            <div class="quiz-divider"></div>
+
+            <!-- Progress -->
+            <div class="quiz-progress" id="quizProgress">
+                <div class="quiz-progress-bar active" data-step="1"></div>
+                <div class="quiz-progress-bar" data-step="2"></div>
+                <div class="quiz-progress-bar" data-step="3"></div>
+                <div class="quiz-progress-bar" data-step="4"></div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="quiz-step active" id="step1">
+                <p class="quiz-step-label">Шаг 1 из 4</p>
+                <h3 class="quiz-step-title">Что тебе нужно?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-step="1" data-val="site">
+                        <span class="quiz-option-icon">🌐</span> Сайт или лендинг
+                    </button>
+                    <button class="quiz-option" data-step="1" data-val="app">
+                        <span class="quiz-option-icon">📱</span> Веб- или мобильное приложение
+                    </button>
+                    <button class="quiz-option" data-step="1" data-val="ai">
+                        <span class="quiz-option-icon">🤖</span> ИИ-агент или автоматизация
+                    </button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-next" id="next1" disabled>Далее →</button>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="quiz-step" id="step2">
+                <p class="quiz-step-label">Шаг 2 из 4</p>
+                <h3 class="quiz-step-title">Какой бюджет ты рассматриваешь?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-step="2" data-val="small">
+                        <span class="quiz-option-icon">💰</span> До $500
+                    </button>
+                    <button class="quiz-option" data-step="2" data-val="mid">
+                        <span class="quiz-option-icon">💎</span> $500 — $2000
+                    </button>
+                    <button class="quiz-option" data-step="2" data-val="big">
+                        <span class="quiz-option-icon">🚀</span> От $2000
+                    </button>
+                    <button class="quiz-option" data-step="2" data-val="discuss">
+                        <span class="quiz-option-icon">🤝</span> Хочу обсудить
+                    </button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-back" data-back="1">← Назад</button>
+                    <button class="quiz-btn-next" id="next2" disabled>Далее →</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="quiz-step" id="step3">
+                <p class="quiz-step-label">Шаг 3 из 4</p>
+                <h3 class="quiz-step-title">Когда нужно запустить?</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-step="3" data-val="asap">
+                        <span class="quiz-option-icon">⚡</span> Как можно скорее
+                    </button>
+                    <button class="quiz-option" data-step="3" data-val="month">
+                        <span class="quiz-option-icon">📅</span> В течение месяца
+                    </button>
+                    <button class="quiz-option" data-step="3" data-val="quarter">
+                        <span class="quiz-option-icon">🗓️</span> В течение 2–3 месяцев
+                    </button>
+                    <button class="quiz-option" data-step="3" data-val="nohurry">
+                        <span class="quiz-option-icon">😌</span> Не горит, изучаю варианты
+                    </button>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-btn-back" data-back="2">← Назад</button>
+                    <button class="quiz-btn-next" id="next3" disabled>Далее →</button>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="quiz-step" id="step4">
+                <p class="quiz-step-label">Шаг 4 из 4</p>
+                <h3 class="quiz-step-title">Как с тобой связаться?</h3>
+                <input class="quiz-input" id="quizName" type="text" placeholder="Твоё имя">
+                <input class="quiz-input" id="quizContact" type="text" placeholder="Telegram или email">
+                <div class="quiz-nav" style="margin-top:14px;">
+                    <button class="quiz-btn-back" data-back="3">← Назад</button>
+                    <button class="quiz-btn-next" id="next4">Отправить 🚀</button>
+                </div>
+            </div>
+
+            <!-- Success -->
+            <div class="quiz-step" id="stepSuccess">
+                <div class="quiz-success">
+                    <span class="quiz-success-icon">🎉</span>
+                    <h3 class="quiz-success-title">Заявка принята!</h3>
+                    <p class="quiz-success-text">Спасибо! Я изучу твой запрос и напишу в течение 24 часов. Скоро поговорим о твоём проекте 💜</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <!-- Modal -->
     <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal">
@@ -1196,6 +1746,77 @@
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
+        // Quiz Modal
+        const quizOverlay = document.getElementById('quizModal');
+        const quizClose = document.getElementById('quizClose');
+        let currentStep = 1;
+        const answers = {};
+
+        function openQuiz(e) {
+            e.preventDefault();
+            resetQuiz();
+            quizOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeQuiz() {
+            quizOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function resetQuiz() {
+            currentStep = 1;
+            document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step1').classList.add('active');
+            document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.quiz-btn-next').forEach(b => b.disabled = true);
+            document.getElementById('quizName').value = '';
+            document.getElementById('quizContact').value = '';
+            updateProgress(1);
+        }
+        function updateProgress(step) {
+            document.querySelectorAll('.quiz-progress-bar').forEach((bar, i) => {
+                bar.classList.remove('active', 'done');
+                if (i + 1 < step) bar.classList.add('done');
+                if (i + 1 === step) bar.classList.add('active');
+            });
+        }
+        function goToStep(n) {
+            document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+            const target = n === 'success' ? document.getElementById('stepSuccess') : document.getElementById('step' + n);
+            target.classList.add('active');
+            currentStep = n;
+            updateProgress(n);
+        }
+
+        // Option selection
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const step = this.dataset.step;
+                document.querySelectorAll(`.quiz-option[data-step="${step}"]`).forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                answers['step' + step] = this.dataset.val;
+                const nextBtn = document.getElementById('next' + step);
+                if (nextBtn) nextBtn.disabled = false;
+            });
+        });
+
+        // Navigation
+        document.getElementById('next1').addEventListener('click', () => goToStep(2));
+        document.getElementById('next2').addEventListener('click', () => goToStep(3));
+        document.getElementById('next3').addEventListener('click', () => goToStep(4));
+        document.getElementById('next4').addEventListener('click', () => {
+            answers.name = document.getElementById('quizName').value;
+            answers.contact = document.getElementById('quizContact').value;
+            goToStep('success');
+        });
+        document.querySelectorAll('.quiz-btn-back').forEach(btn => {
+            btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.back)));
+        });
+
+        document.querySelectorAll('.quiz-open').forEach(el => el.addEventListener('click', openQuiz));
+        quizClose.addEventListener('click', closeQuiz);
+        quizOverlay.addEventListener('click', e => { if (e.target === quizOverlay) closeQuiz(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && quizOverlay.classList.contains('open')) closeQuiz(); });
+
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', function(e) {
@@ -1203,6 +1824,29 @@
                 if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
             });
         });
+
     </script>
+    <script>
+  window.botpressWebChat.onEvent(function (event) {
+    if (event.type === 'LIFECYCLE.LOADED') {
+      const chatIframe = document.querySelector('div#bp-webchat-container iframe');
+      if (chatIframe) {
+        chatIframe.style.setProperty('width', '340px', 'important');
+        chatIframe.style.setProperty('height', '500px', 'important');
+      }
+    }
+  }, ['LIFECYCLE.LOADED']);
+</script>
+
+<style>
+  div#bp-webchat-container iframe {
+    width: 320px !important;
+    height: 480px !important;
+  }
+</style>
+
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/05/22/09/20260522090908-YPKNJ93O.js" defer></script>
+    
 </body>
 </html>
