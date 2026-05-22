@@ -1195,6 +1195,27 @@
         .fade-in { opacity: 0; transform: translateY(28px); transition: all 0.6s var(--ease); }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+        /* ─── BOTPRESS OVERRIDE ─── */
+        /* контейнер окна чата */
+        #bp-web-widget-container iframe,
+        .bpw-widget-container,
+        [class*="bpw-layout"],
+        [class*="bp-widget-web"] iframe {
+            width: 200px !important;
+            max-width: 200px !important;
+            height: 300px !important;
+            max-height: 300px !important;
+            transform-origin: bottom right !important;
+        }
+        /* кнопка-робот — не трогаем */
+        [class*="bpw-floating-button"],
+        #bp-web-widget-container > div > button,
+        [class*="bp-widget-btn"] {
+            width: unset !important;
+            height: unset !important;
+            transform: none !important;
+        }
+
         /* ─── LIGHT THEME ─── */
         [data-theme="light"] {
             --bg: #faf5ff;
@@ -1487,36 +1508,39 @@
         <div class="container">
             <div class="section-header fade-in">
                 <span class="section-label">Отзывы</span>
-                <h2 class="section-title">Что говорят клиенты</h2>
+                <h2 class="section-title">Кейс: Интеграция AI-ассистента</h2>
             </div>
             <div class="testi-grid">
                 <div class="testi-card fade-in">
-                    <p class="testi-quote">"Zhanelle создала для нас сайт и AI-бота за 3 недели. Конверсия выросла на 40%, а бот закрывает 70% обращений автоматически. Рекомендую!"</p>
+                    <p class="testi-quote" style="font-style:normal;margin-bottom:8px;font-weight:700;color:var(--text);font-size:0.97rem;">Живой пример на сайте</p>
+                    <p class="testi-quote">Прямо сейчас в правом углу этого сайта работает мой личный ИИ-помощник. Он обучен отвечать на вопросы о моих услугах, работает 24/7 и готов принять вашу заявку в любую секунду.</p>
                     <div class="testi-author">
-                        <div class="testi-ava">АК</div>
+                        <div class="testi-ava">🤖</div>
                         <div>
-                            <div class="testi-name">Алексей Козлов</div>
-                            <div class="testi-role">Founder, TechStart</div>
+                            <div class="testi-name">Zhanelle AI</div>
+                            <div class="testi-role">Умный ассистент</div>
                         </div>
                     </div>
                 </div>
                 <div class="testi-card fade-in">
-                    <p class="testi-quote">"Работать с Zhanelle — одно удовольствие. Всё понятно, структурировано, без технического жаргона. Результат превзошёл ожидания."</p>
+                    <p class="testi-quote" style="font-style:normal;margin-bottom:8px;font-weight:700;color:var(--text);font-size:0.97rem;">Автоматизация 70% рутины</p>
+                    <p class="testi-quote">Интеграция такого робота в ваш бизнес освобождает сотрудников от бесконечных однотипных вопросов. ИИ сам квалифицирует лидов и передаёт вам уже готовых клиентов.</p>
                     <div class="testi-author">
-                        <div class="testi-ava">МС</div>
+                        <div class="testi-ava">📈</div>
                         <div>
-                            <div class="testi-name">Мария Соколова</div>
-                            <div class="testi-role">Директор, Marketing Pro</div>
+                            <div class="testi-name">Польза для бизнеса</div>
+                            <div class="testi-role">Экономия бюджета</div>
                         </div>
                     </div>
                 </div>
                 <div class="testi-card fade-in">
-                    <p class="testi-quote">"Автоматизация документооборота сэкономила нам 20 часов в неделю. Окупилось за первый месяц. Теперь планируем следующий проект."</p>
+                    <p class="testi-quote" style="font-style:normal;margin-bottom:8px;font-weight:700;color:var(--text);font-size:0.97rem;">Разработка под ключ</p>
+                    <p class="testi-quote">Вам не нужно отдельно нанимать дизайнера, верстальщика и AI-инженера. Я сама проектирую интерфейс, пишу чистый код и настраиваю логику нейросети под ваши задачи.</p>
                     <div class="testi-author">
-                        <div class="testi-ava">ДП</div>
+                        <div class="testi-ava">⚡</div>
                         <div>
-                            <div class="testi-name">Дмитрий Петров</div>
-                            <div class="testi-role">CEO, LogiTech</div>
+                            <div class="testi-name">Единый партнёр</div>
+                            <div class="testi-role">Полная ответственность</div>
                         </div>
                     </div>
                 </div>
