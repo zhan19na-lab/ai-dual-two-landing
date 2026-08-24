@@ -601,6 +601,133 @@
             background: linear-gradient(135deg, #78350f, #92400e);
         }
 
+        /* --- Case 03: beauty platform visual --- */
+        .visual-beauty {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1100 100%);
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+        .beauty-browser {
+            width: 82%;
+            background: #111;
+            border-radius: 10px;
+            border: 1px solid rgba(212,175,55,0.35);
+            box-shadow: 0 0 28px rgba(212,175,55,0.15), inset 0 0 16px rgba(0,0,0,0.5);
+            overflow: hidden;
+            transition: transform 0.35s var(--ease);
+        }
+        .portfolio-card:hover .beauty-browser { transform: translateY(-5px); }
+        .beauty-browser-bar {
+            height: 22px;
+            background: #1a1a1a;
+            border-bottom: 1px solid rgba(212,175,55,0.2);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 10px;
+        }
+        .beauty-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(212,175,55,0.3);
+        }
+        .beauty-url {
+            flex: 1;
+            height: 10px;
+            background: rgba(212,175,55,0.1);
+            border-radius: 3px;
+            margin-left: 6px;
+        }
+        .beauty-content {
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .beauty-badge {
+            font-family: var(--font-mono);
+            font-size: 0.5rem;
+            letter-spacing: 0.1em;
+            color: rgba(212,175,55,0.7);
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: 100px;
+            padding: 2px 8px;
+            width: fit-content;
+        }
+        .beauty-headline {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .beauty-h1 {
+            height: 8px;
+            width: 80%;
+            border-radius: 4px;
+            background: rgba(240,240,240,0.75);
+        }
+        .beauty-h2 {
+            height: 8px;
+            width: 65%;
+            border-radius: 4px;
+            background: rgba(212,175,55,0.6);
+        }
+        .beauty-sub {
+            height: 5px;
+            width: 90%;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.2);
+        }
+        .beauty-btns {
+            display: flex;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .beauty-btn-gold {
+            height: 14px;
+            width: 36%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #c9a227, #e6c84a);
+        }
+        .beauty-btn-out {
+            height: 14px;
+            width: 36%;
+            border-radius: 3px;
+            background: transparent;
+            border: 1px solid rgba(212,175,55,0.4);
+        }
+        .beauty-stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .beauty-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .beauty-stat-num {
+            height: 9px;
+            width: 20px;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.6);
+        }
+        .beauty-stat-label {
+            height: 5px;
+            width: 32px;
+            border-radius: 3px;
+            background: rgba(212,175,55,0.3);
+        }
+        .beauty-glow {
+            position: absolute;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            bottom: -40px;
+            right: -40px;
+        }
+
         /* body */
         .portfolio-body {
             padding: 24px;
@@ -703,6 +830,8 @@
         @media (max-width: 768px) {
             .portfolio-grid { grid-template-columns: 1fr; }
             .portfolio-visual { height: 200px; }
+            .portfolio-card[style*="flex-direction: row"] { flex-direction: column !important; }
+            .portfolio-card[style*="flex-direction: row"] .portfolio-visual { width: 100% !important; height: 220px !important; }
         }
 
         /* ─── PROCESS ─── */
@@ -1441,6 +1570,52 @@
                     </div>
                 </div>
 
+                <!-- Кейс 03 -->
+                <div class="portfolio-card fade-in" style="grid-column: 1 / -1; flex-direction: row;">
+                    <div class="portfolio-visual visual-beauty" style="width: 45%; height: auto; flex-shrink: 0;">
+                        <div class="beauty-browser">
+                            <div class="beauty-browser-bar">
+                                <div class="beauty-dot"></div>
+                                <div class="beauty-dot"></div>
+                                <div class="beauty-dot"></div>
+                                <div class="beauty-url"></div>
+                            </div>
+                            <div class="beauty-content">
+                                <div class="beauty-badge">БЕЛАРУСЬ · БЬЮТИ-ИНДУСТРИЯ</div>
+                                <div class="beauty-headline">
+                                    <div class="beauty-h1"></div>
+                                    <div class="beauty-h2"></div>
+                                </div>
+                                <div class="beauty-sub"></div>
+                                <div class="beauty-btns">
+                                    <div class="beauty-btn-gold"></div>
+                                    <div class="beauty-btn-out"></div>
+                                </div>
+                                <div class="beauty-stats">
+                                    <div class="beauty-stat"><div class="beauty-stat-num"></div><div class="beauty-stat-label"></div></div>
+                                    <div class="beauty-stat"><div class="beauty-stat-num"></div><div class="beauty-stat-label"></div></div>
+                                    <div class="beauty-stat"><div class="beauty-stat-num"></div><div class="beauty-stat-label"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="beauty-glow"></div>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 03 · SaaS-платформа</p>
+                        <h3 class="portfolio-title">BeautyMaster.by — платформа для мастеров высшего класса</h3>
+                        <p class="portfolio-desc">Разработала полноценную SaaS-платформу для бьюти-мастеров Беларуси: персональные страницы, онлайн-запись, 8 направлений, бесплатный пробный период и кабинет мастера. Элегантный дизайн в золотисто-чёрной палитре создаёт ощущение премиум-продукта.</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Landing Page</span>
+                            <span class="ptag">SaaS</span>
+                            <span class="ptag">UI/UX Design</span>
+                            <span class="ptag">Frontend</span>
+                        </div>
+                        <a href="https://beautymaster-by.vercel.app/index.html" target="_blank" class="btn-portfolio btn-portfolio-demo" style="text-decoration:none;display:inline-block;text-align:center;">
+                            Смотреть проект →
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -1619,12 +1794,12 @@
                 <h2 class="contact-title">Готовы начать проект?</h2>
                 <p class="contact-sub">Напишите мне в Telegram или оставьте заявку — отвечу в течение 24 часов</p>
                 <div class="contact-btns">
-                    <button class="btn btn-primary contact-trigger">
+                    <a href="https://t.me/zhanelle_875" target="_blank" rel="noopener" class="btn btn-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
                         </svg>
                         Написать в Telegram
-                    </button>
+                    </a>
                     <button class="btn btn-secondary contact-trigger">Отправить email</button>
                 </div>
             </div>
@@ -1636,7 +1811,7 @@
         <div class="container footer-inner">
             <p class="footer-copy">© 2026 Zhanelle AI Studio. Все права защищены.</p>
             <div class="footer-links">
-                <a href="#" class="contact-trigger">Telegram</a>
+                <a href="https://t.me/zhanelle_875" target="_blank" rel="noopener">Telegram</a>
                 <a href="https://github.com/zhanelle" target="_blank">GitHub</a>
             </div>
         </div>
@@ -1734,7 +1909,9 @@
                 <p class="quiz-step-label">Шаг 4 из 4</p>
                 <h3 class="quiz-step-title">Как с тобой связаться?</h3>
                 <input class="quiz-input" id="quizName" type="text" placeholder="Твоё имя">
-                <input class="quiz-input" id="quizContact" type="text" placeholder="Telegram или email">
+                <input class="quiz-input" id="quizPhone" type="tel" placeholder="Номер телефона">
+                <input class="quiz-input" id="quizContact" type="text" placeholder="Telegram или email (необязательно)">
+                <p id="quizError" style="color:#ff4757;font-size:0.85rem;margin:4px 0 0;min-height:18px;"></p>
                 <div class="quiz-nav" style="margin-top:14px;">
                     <button class="quiz-btn-back" data-back="3">← Назад</button>
                     <button class="quiz-btn-next" id="next4">Отправить 🚀</button>
@@ -1823,7 +2000,9 @@
             document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
             document.querySelectorAll('.quiz-btn-next').forEach(b => b.disabled = true);
             document.getElementById('quizName').value = '';
+            document.getElementById('quizPhone').value = '';
             document.getElementById('quizContact').value = '';
+            document.getElementById('quizError').textContent = '';
             updateProgress(1);
         }
         function updateProgress(step) {
@@ -1853,14 +2032,52 @@
             });
         });
 
+        // Step 4 fields: enable submit only once name + phone are filled
+        const LEADS_ENDPOINT = 'https://landing-leads-worker.zhan19na.workers.dev';
+        const quizNameEl = document.getElementById('quizName');
+        const quizPhoneEl = document.getElementById('quizPhone');
+        const quizErrorEl = document.getElementById('quizError');
+        function refreshStep4Button() {
+            document.getElementById('next4').disabled = !(quizNameEl.value.trim() && quizPhoneEl.value.trim());
+        }
+        quizNameEl.addEventListener('input', refreshStep4Button);
+        quizPhoneEl.addEventListener('input', refreshStep4Button);
+
         // Navigation
         document.getElementById('next1').addEventListener('click', () => goToStep(2));
         document.getElementById('next2').addEventListener('click', () => goToStep(3));
         document.getElementById('next3').addEventListener('click', () => goToStep(4));
-        document.getElementById('next4').addEventListener('click', () => {
-            answers.name = document.getElementById('quizName').value;
-            answers.contact = document.getElementById('quizContact').value;
-            goToStep('success');
+        document.getElementById('next4').addEventListener('click', async () => {
+            const name = quizNameEl.value.trim();
+            const phone = quizPhoneEl.value.trim();
+            const contact = document.getElementById('quizContact').value.trim();
+            if (!name || !phone) {
+                quizErrorEl.textContent = 'Укажи имя и номер телефона';
+                return;
+            }
+
+            const btn = document.getElementById('next4');
+            btn.disabled = true;
+            const originalLabel = btn.textContent;
+            btn.textContent = 'Отправляю…';
+            quizErrorEl.textContent = '';
+
+            try {
+                const res = await fetch(LEADS_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name, phone, contact,
+                        step1: answers.step1, step2: answers.step2, step3: answers.step3,
+                    }),
+                });
+                if (!res.ok) throw new Error('request failed');
+                goToStep('success');
+            } catch (err) {
+                quizErrorEl.textContent = 'Не получилось отправить. Попробуй ещё раз или напиши напрямую в Telegram.';
+                btn.disabled = false;
+                btn.textContent = originalLabel;
+            }
         });
         document.querySelectorAll('.quiz-btn-back').forEach(btn => {
             btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.back)));

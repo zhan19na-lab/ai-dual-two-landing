@@ -1,0 +1,8 @@
+name = "landing-leads-worker"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[vars]
+MASTER_CHAT_ID = "1912423786"
+
+# BOT_TOKEN задаётся секретом: wrangler secret put BOT_TOKEN
