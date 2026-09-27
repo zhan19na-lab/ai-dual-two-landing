@@ -601,6 +601,81 @@
             background: linear-gradient(135deg, #78350f, #92400e);
         }
 
+        /* --- Case 04: beauty universal mini-app visual --- */
+        .visual-beautyapp {
+            background: linear-gradient(135deg, #2b1e22 0%, #1c1517 100%);
+        }
+        .beautyapp-mockup {
+            width: 130px;
+            height: 200px;
+            background: #fbf6f5;
+            border-radius: 20px;
+            border: 2px solid rgba(214,51,108,0.4);
+            box-shadow: 0 0 24px rgba(214,51,108,0.25), inset 0 0 12px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease);
+            position: relative;
+        }
+        .portfolio-card:hover .beautyapp-mockup { transform: scale(1.05); }
+        .beautyapp-notch {
+            width: 40px; height: 6px;
+            background: rgba(214,51,108,0.25);
+            border-radius: 3px;
+            margin: 8px auto 6px;
+            flex-shrink: 0;
+        }
+        .beautyapp-screen {
+            flex: 1;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow: hidden;
+        }
+        .beautyapp-title {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            font-weight: 700;
+            font-style: italic;
+            color: #2b1e22;
+            margin-bottom: 2px;
+        }
+        .beautyapp-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 3px 0;
+            border-bottom: 1px dotted rgba(43,30,34,0.15);
+            font-family: var(--font-body);
+        }
+        .beautyapp-row-name {
+            font-size: 0.42rem;
+            font-weight: 600;
+            color: #2b1e22;
+        }
+        .beautyapp-row-price {
+            font-size: 0.4rem;
+            color: #d6336c;
+            font-weight: 700;
+        }
+        .beautyapp-tabbar {
+            display: flex;
+            justify-content: space-around;
+            padding: 5px 0 2px;
+            border-top: 1px solid rgba(43,30,34,0.1);
+            margin-top: auto;
+        }
+        .beautyapp-tab {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: rgba(43,30,34,0.2);
+        }
+        .beautyapp-tab.active {
+            background: #d6336c;
+        }
+
         /* --- Case 03: beauty platform visual --- */
         .visual-beauty {
             background: linear-gradient(135deg, #0a0a0a 0%, #1a1100 100%);
@@ -1612,6 +1687,40 @@
                         </div>
                         <a href="https://beautymaster-by.vercel.app/index.html" target="_blank" class="btn-portfolio btn-portfolio-demo" style="text-decoration:none;display:inline-block;text-align:center;">
                             Смотреть проект →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Кейс 04 -->
+                <div class="portfolio-card fade-in" style="grid-column: 1 / -1; flex-direction: row;">
+                    <div class="portfolio-visual visual-beautyapp" style="width: 45%; height: auto; flex-shrink: 0;">
+                        <div class="beautyapp-mockup">
+                            <div class="beautyapp-notch"></div>
+                            <div class="beautyapp-screen">
+                                <p class="beautyapp-title">Услуги</p>
+                                <div class="beautyapp-row"><span class="beautyapp-row-name">Маникюр + гель-лак</span><span class="beautyapp-row-price">55 BYN</span></div>
+                                <div class="beautyapp-row"><span class="beautyapp-row-name">Наращивание ресниц</span><span class="beautyapp-row-price">45 BYN</span></div>
+                                <div class="beautyapp-row"><span class="beautyapp-row-name">Окрашивание бровей</span><span class="beautyapp-row-price">25 BYN</span></div>
+                                <div class="beautyapp-tabbar">
+                                    <span class="beautyapp-tab active"></span>
+                                    <span class="beautyapp-tab"></span>
+                                    <span class="beautyapp-tab"></span>
+                                    <span class="beautyapp-tab"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 04 · Telegram Mini App</p>
+                        <h3 class="portfolio-title">Универсальный мини-апп для бьюти-мастера</h3>
+                        <p class="portfolio-desc">Готовое демо мини-приложения под любую бьюти-специализацию: ногти, волосы, ресницы, брови, массаж. Каталог услуг с ценами, портфолио работ, запись на удобное время и анкета клиента — категории и контент настраиваются под конкретного мастера. Демо-версия, данные вымышленные.</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Telegram WebApp</span>
+                            <span class="ptag">Cloudflare Workers</span>
+                            <span class="ptag">UI/UX Design</span>
+                        </div>
+                        <a href="https://beauty-universal-demo.zhan19na.workers.dev" target="_blank" rel="noopener" class="btn-portfolio btn-portfolio-demo" style="text-decoration:none;display:inline-block;text-align:center;">
+                            Запустить Demo 🚀
                         </a>
                     </div>
                 </div>
