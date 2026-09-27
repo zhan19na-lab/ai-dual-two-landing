@@ -49,8 +49,63 @@ async function sendTelegramMessage(botToken, chatId, text) {
   return data.ok === true;
 }
 
+// Отдельный бот-«секретарь» для кнопки "Написать в Telegram" на лендинге —
+// не личный аккаунт Жанны, чтобы заявки не смешивались с личными чатами.
+async function handleContactBotWebhook(request, env) {
+  const secret = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
+  if (secret !== env.WEBHOOK_SECRET) {
+    return new Response('forbidden', { status: 403 });
+  }
+
+  let update;
+  try {
+    update = await request.json();
+  } catch {
+    return new Response('ok');
+  }
+
+  const msg = update.message;
+  if (!msg || !msg.chat) return new Response('ok');
+
+  const chatId = msg.chat.id;
+  const text = (msg.text || '').trim();
+
+  if (text === '/start') {
+    await sendTelegramMessage(
+      env.CONTACT_BOT_TOKEN,
+      chatId,
+      'Здравствуйте! Это бот обратной связи Zhanelle AI Studio.\n\nНапишите вашу задачу или вопрос — отвечу лично в течение 24 часов.'
+    );
+    return new Response('ok');
+  }
+
+  if (!text) return new Response('ok');
+
+  const fromName = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || 'без имени';
+  const fromHandle = msg.from?.username ? `@${msg.from.username}` : `id ${msg.from?.id ?? '—'}`;
+
+  await sendTelegramMessage(
+    env.CONTACT_BOT_TOKEN,
+    env.MASTER_CHAT_ID,
+    `📩 Сообщение с лендинга (бот)\nОт: ${fromName} (${fromHandle})\n\n${text}`
+  );
+
+  await sendTelegramMessage(
+    env.CONTACT_BOT_TOKEN,
+    chatId,
+    'Спасибо! Ваше сообщение получено, отвечу в течение 24 часов 🙌'
+  );
+
+  return new Response('ok');
+}
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/tg-webhook' && request.method === 'POST') {
+      return handleContactBotWebhook(request, env);
+    }
+
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: CORS_HEADERS });
     }
