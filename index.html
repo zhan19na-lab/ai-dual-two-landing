@@ -1832,7 +1832,7 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-q"><span>Сколько времени занимает проект?</span><span class="faq-icon">+</span></button>
-                    <div class="faq-a"><p>📄 Лендинг — от 1 до 5 дней<br>• 💻 Веб-приложение — от 2 до 3 недель<br>• 🤖 AI-агент — от 5 до 10 дней<br><br><strong>Главный фактор:</strong><br>По практике, готовую рабочую демоверсию проекта вы получаете уже со второго дня разработки. Всё оставшееся время уходит на оговоренную доработку и детальное тестирование, длительность которых напрямую зависит от технической сложности вашего проекта.</p></div>
+                    <div class="faq-a"><p>📄 Лендинг — от 1 до 5 дней<br>💻 Веб-приложение — от 2 до 3 недель<br>🤖 AI-агент — от 5 до 10 дней<br><br><strong>Главный фактор:</strong><br>По практике, готовую рабочую демоверсию проекта вы получаете уже со второго дня разработки. Всё оставшееся время уходит на оговоренную доработку и детальное тестирование, длительность которых напрямую зависит от технической сложности вашего проекта.</p></div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-q"><span>Подходит ли AI моему бизнесу?</span><span class="faq-icon">+</span></button>
@@ -2166,8 +2166,10 @@
     if (event.type === 'LIFECYCLE.LOADED') {
       const chatIframe = document.querySelector('div#bp-webchat-container iframe');
       if (chatIframe) {
-        chatIframe.style.setProperty('width', '340px', 'important');
-        chatIframe.style.setProperty('height', '500px', 'important');
+        const w = Math.min(340, window.innerWidth - 24);
+        const h = Math.min(500, window.innerHeight * 0.7);
+        chatIframe.style.setProperty('width', w + 'px', 'important');
+        chatIframe.style.setProperty('height', h + 'px', 'important');
       }
     }
   }, ['LIFECYCLE.LOADED']);
@@ -2177,6 +2179,12 @@
   div#bp-webchat-container iframe {
     width: 320px !important;
     height: 480px !important;
+  }
+  @media (max-width: 480px) {
+    div#bp-webchat-container iframe {
+      width: min(320px, calc(100vw - 24px)) !important;
+      height: min(480px, 70vh) !important;
+    }
   }
 </style>
 
