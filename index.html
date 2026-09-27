@@ -676,6 +676,80 @@
             background: #d6336c;
         }
 
+        /* --- Case 05: price-tracker bot visual --- */
+        .visual-emall {
+            background: linear-gradient(135deg, #071a14 0%, #0c2a1f 100%);
+        }
+        .emall-mockup {
+            width: 150px;
+            padding: 14px 16px;
+            background: #10241c;
+            border-radius: 16px;
+            border: 1px solid rgba(52,211,153,0.35);
+            box-shadow: 0 0 24px rgba(52,211,153,0.18);
+            transition: transform 0.35s var(--ease);
+        }
+        .portfolio-card:hover .emall-mockup { transform: scale(1.05); }
+        .emall-label {
+            font-family: var(--font-body);
+            font-size: 0.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(52,211,153,0.7);
+            margin-bottom: 8px;
+        }
+        .emall-item {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #eafff5;
+            margin-bottom: 6px;
+        }
+        .emall-old-price {
+            font-family: var(--font-mono);
+            font-size: 0.55rem;
+            color: rgba(234,255,245,0.4);
+            text-decoration: line-through;
+            margin-right: 6px;
+        }
+        .emall-new-price {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #34d399;
+        }
+        .emall-drop {
+            margin-top: 8px;
+            font-size: 0.55rem;
+            color: #34d399;
+        }
+
+        /* --- Case 06: reminder bot visual --- */
+        .visual-remind {
+            background: linear-gradient(135deg, #071420 0%, #0c2436 100%);
+        }
+        .remind-bubble {
+            width: 160px;
+            padding: 12px 14px;
+            background: #10222f;
+            border-radius: 16px;
+            border: 1px solid rgba(56,189,248,0.35);
+            box-shadow: 0 0 24px rgba(56,189,248,0.18);
+            transition: transform 0.35s var(--ease);
+        }
+        .portfolio-card:hover .remind-bubble { transform: scale(1.05); }
+        .remind-top {
+            font-size: 0.6rem;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+        .remind-text {
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            line-height: 1.5;
+            color: #e8f6ff;
+        }
+
         /* --- Case 03: beauty platform visual --- */
         .visual-beauty {
             background: linear-gradient(135deg, #0a0a0a 0%, #1a1100 100%);
@@ -1725,12 +1799,100 @@
                     </div>
                 </div>
 
+                <!-- Кейс 05 -->
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-visual visual-emall">
+                        <div class="emall-mockup">
+                            <div class="emall-label">Снижение цены</div>
+                            <div class="emall-item">Термопот 5л</div>
+                            <div><span class="emall-old-price">89 BYN</span><span class="emall-new-price">64 BYN</span></div>
+                            <div class="emall-drop">▼ дешевле на 28%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 05 · Telegram-бот</p>
+                        <h3 class="portfolio-title">Emall Tracker — охотник за скидками</h3>
+                        <p class="portfolio-desc">Бот следит за ценами и акциями на белорусском маркетплейсе, сравнивает варианты по рейтингу и популярности и сообщает, когда отслеживаемый товар подешевел. Встроена реферальная программа и бесплатный пробный период — готовая модель монетизации, не просто демо.</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Telegram Bot</span>
+                            <span class="ptag">Cloudflare Workers</span>
+                            <span class="ptag">Web Scraping</span>
+                            <span class="ptag">Автоматизация</span>
+                        </div>
+                        <a href="https://t.me/Emall88_2026_bot" target="_blank" rel="noopener" class="btn-portfolio btn-portfolio-demo" style="text-decoration:none;display:inline-block;text-align:center;">
+                            Открыть бота →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Кейс 06 -->
+                <div class="portfolio-card fade-in">
+                    <div class="portfolio-visual visual-remind">
+                        <div class="remind-bubble">
+                            <div class="remind-top">🔔 Напоминание</div>
+                            <div class="remind-text">Через 20 минут: забрать посылку на почте</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-body">
+                        <p class="portfolio-kicker">Кейс 06 · AI + голос</p>
+                        <h3 class="portfolio-title">Напоминалка — понимает разговорную речь</h3>
+                        <p class="portfolio-desc">Голосовые и текстовые напоминания без строгих команд: «через двадцать минут», «без четверти десять», «каждый будний день» — бот сам разбирает дату и время, включая разговорные обороты, и никогда не даёт забыть важное.</p>
+                        <div class="portfolio-tags">
+                            <span class="ptag">Telegram Bot</span>
+                            <span class="ptag">Workers AI</span>
+                            <span class="ptag">NLU</span>
+                            <span class="ptag">Voice</span>
+                        </div>
+                        <a href="https://t.me/napominalka_zh_bot" target="_blank" rel="noopener" class="btn-portfolio btn-portfolio-demo" style="text-decoration:none;display:inline-block;text-align:center;">
+                            Открыть бота →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Agent showcase -->
+    <section class="section section-alt" id="agent">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Технология</span>
+                <h2 class="section-title">Я сама пользуюсь тем, что предлагаю</h2>
+                <p class="section-sub">Персональный AI-агент ведёт за меня сразу несколько проектов — вот что он умеет на самом деле</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step fade-in">
+                    <div class="process-num">🧠</div>
+                    <h3 class="process-title">Помнит всё</h3>
+                    <p class="process-desc">Контекст проектов и договорённости между сессиями — не нужно объяснять заново</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-num">🔧</div>
+                    <h3 class="process-title">Чинит и деплоит сам</h3>
+                    <p class="process-desc">Находит баги по заданным правилам, пишет тесты, выкладывает изменения на прод</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-num">✍️</div>
+                    <h3 class="process-title">Пишет и считает</h3>
+                    <p class="process-desc">Контент, тексты, расчёты — и проверка юридических вопросов до того, как во что-то ввяжетесь</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-num">🔒</div>
+                    <h3 class="process-title">Работает по вашим правилам</h3>
+                    <p class="process-desc">Что можно делать самому, а что только спросив вас — задаётся один раз и соблюдается всегда</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:40px;">
+                <a href="#contact" class="btn-portfolio btn-portfolio-primary contact-trigger" style="text-decoration:none;display:inline-block;">
+                    Хочу такого же агента
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Process -->
-    <section class="section section-alt" id="process">
+    <section class="section" id="process">
         <div class="container">
             <div class="section-header fade-in">
                 <span class="section-label">Процесс</span>
